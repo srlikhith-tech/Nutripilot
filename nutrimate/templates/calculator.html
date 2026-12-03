@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block body %}
+<h1>Calorie & BMI Calculator</h1><p class="sub">Try numbers without changing your saved profile.</p>
+<div class="grid g2"><form method="post" class="card">
+ <label>Age</label><input name="age" type="number" value="{{ f.age }}">
+ <label>Sex</label><select name="sex">{% for o in ['male','female'] %}<option {{ 'selected' if f.sex==o }}>{{ o }}</option>{% endfor %}</select>
+ <label>Height (cm)</label><input name="height" type="number" step="any" value="{{ f.height }}">
+ <label>Weight (kg)</label><input name="weight" type="number" step="any" value="{{ f.weight }}">
+ <label>Activity</label><select name="activity">{% for v,l in [('1.2','Sedentary'),('1.375','Light'),('1.55','Moderate'),('1.725','Very active')] %}<option value="{{ v }}" {{ 'selected' if f.activity==v }}>{{ l }}</option>{% endfor %}</select>
+ <label>Goal</label><select name="goal">{% for v,l in [('lose','Lose weight'),('maintain','Maintain'),('gain','Gain muscle')] %}<option value="{{ v }}" {{ 'selected' if f.goal==v }}>{{ l }}</option>{% endfor %}</select>
+ <div style="margin-top:16px"><button class="btn">Calculate</button></div></form>
+{% if t %}<div class="card"><div class="k">Daily target</div><div class="v">{{ t.kcal }} kcal</div>
+ <p style="margin:14px 0">BMR <b>{{ t.bmr }}</b> · TDEE <b>{{ t.tdee }}</b></p>
+ <p>BMI <b>{{ t.bmi }}</b> <span class="tag">{{ t.bmi_cat }}</span></p>
+ <p style="margin-top:14px;color:var(--mu)">Protein {{ t.p }} g · Carbs {{ t.c }} g · Fat {{ t.f }} g</p></div>{% endif %}</div>
+{% endblock %}

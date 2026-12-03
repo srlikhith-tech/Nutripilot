@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block body %}
+<h1>History</h1><p class="sub">Calories over the last 7 days · average {{ avg }} kcal · target {{ t.kcal }}</p>
+<div class="card"><div class="cols">{% for d in days %}<div class="col">{{ d.kcal }}<i style="height:{{ d.kcal/peak*100 }}%"></i>{{ d.label }}</div>{% endfor %}</div></div>
+<div class="card" style="margin-top:18px"><table><tr><th>Date</th><th>kcal</th><th>Protein</th><th>vs target</th></tr>
+{% for d in days|reverse %}<tr><td>{{ d.day }}</td><td>{{ d.kcal }}</td><td>{{ d.p }} g</td><td>{{ '+' if d.kcal>t.kcal }}{{ d.kcal-t.kcal if d.kcal else '-' }}</td></tr>{% endfor %}</table></div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block body %}
+<h1>Water Tracker 💧</h1><p class="sub">Stay hydrated: goal {{ goal }} glasses a day.</p>
+<div class="card" style="text-align:center"><div class="v" style="font-size:3.4rem"><span id="wc">{{ glasses }}</span> / {{ goal }}</div>
+ <div class="drop" id="drops" data-goal="{{ goal }}">{{ '💧'*([glasses,goal]|min) }}{{ '○'*([goal-glasses,0]|max) }}</div>
+ <div style="margin-top:16px;display:flex;gap:10px;justify-content:center"><button class="btn g" onclick="water(-1)">− Remove</button><button class="btn" onclick="water(1)">+ Add glass</button></div></div>
+<div class="card" style="margin-top:18px"><div class="k">Last 7 days</div><div class="cols">
+{% for d in days %}<div class="col">{{ d.water }}<i style="height:{{ [d.water/goal*100,100]|min }}%"></i>{{ d.label }}</div>{% endfor %}</div></div>
+{% endblock %}
