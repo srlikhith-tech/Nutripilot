@@ -45,8 +45,13 @@ gunicorn app:app --bind 0.0.0.0:5000 --workers 2 --threads 4 --timeout 120
 ## Deploying to Render
 
 1. Push this repository to GitHub (`https://github.com/srlikhith-tech/Nutripilot`, branch `main`).
-2. In Render, click **New +** -> **Web Service** (or **Blueprint** to use `render.yaml`) and connect `srlikhith-tech/Nutripilot`.
-3. Configure:
-   - **Build Command**: `pip install -r requirements.txt`
-   - **Start Command**: `gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120`
-4. Add environment variables (`SECRET_KEY`, and optionally `DATABASE_URL` from a Render PostgreSQL database for persistent storage across deploys, plus `ANTHROPIC_API_KEY`).
+2. In Render, deploy using **Docker** runtime (uses `Dockerfile` automatically) or **Blueprint** (`render.yaml`):
+   - **Runtime**: `Docker` (reads `./Dockerfile` and starts `gunicorn app:app --bind 0.0.0.0:${PORT:-5000} --workers 2 --threads 4 --timeout 120`)
+3. Add environment variables (`SECRET_KEY`, and optionally `DATABASE_URL` from a Render PostgreSQL database for persistent storage across deploys, plus `ANTHROPIC_API_KEY`).
+
+### Local Docker Build & Run
+
+```bash
+docker build -t nutrimate .
+docker run -p 5000:5000 -e PORT=5000 -e SECRET_KEY=dev-secret nutrimate
+```
