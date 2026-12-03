@@ -1,9 +1,0 @@
-{% extends 'base.html' %}{% block body %}
-<h1>Your Meal Plan</h1><p class="sub">{{ t.kcal }} kcal · {{ t.p }} g protein · allergies: {{ S.allergies or 'none' }}</p>
-<div class="grid g2">{% for m in plan %}<div class="card"><span class="tag">{{ m.slot }}</span>
- <h3 style="margin:12px 0 4px">{{ m.name }}</h3><p class="sub" style="margin-bottom:12px">Portion ×{{ m.portion }}</p>
- <div style="display:flex;gap:16px;margin-bottom:14px"><div><div class="k">kcal</div><b>{{ m.kcal }}</b></div><div><div class="k">P</div><b>{{ m.p }}g</b></div><div><div class="k">C</div><b>{{ m.c }}g</b></div><div><div class="k">F</div><b>{{ m.f }}g</b></div></div>
- <form method="post" action="/log/">{% for k,v in [('slot',m.slot),('name',m.name),('kcal',m.kcal),('p',m.p),('c',m.c),('f',m.f),('next','/')] %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
- <button class="btn g">+ I ate this</button></form></div>{% endfor %}</div>
-<p style="margin:20px 0"><b>Plan total: {{ total }} kcal</b> (target {{ t.kcal }})</p><a class="btn" href="/plan/">🔄 Regenerate</a>
-{% endblock %}

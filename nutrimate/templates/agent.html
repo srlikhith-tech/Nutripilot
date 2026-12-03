@@ -1,6 +1,0 @@
-{% extends 'base.html' %}{% block body %}
-<h1>AI Nutrition Agent</h1><p class="sub">Ask about calories, protein, BMI, water or what to eat.</p>
-<div class="card"><div class="chat" id="ch"><div class="b a">Hi {{ S.name }}! What would you like to know?</div></div>
-<div style="display:flex;gap:8px;margin:12px 0;flex-wrap:wrap">{% for q in ['What should I eat now?','Calories left today?','How is my protein?','My BMI?'] %}<button class="btn g" onclick="send('{{ q }}')">{{ q }}</button>{% endfor %}</div>
-<div style="display:flex;gap:8px"><input id="in" placeholder="Type a message…" onkeydown="if(event.key==='Enter')send()"><button class="btn" onclick="send()">Send</button></div></div>
-{% endblock %}
