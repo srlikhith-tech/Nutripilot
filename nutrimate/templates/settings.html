@@ -1,0 +1,21 @@
+{% extends 'base.html' %}{% block body %}
+<h1>Settings</h1><p class="sub">Profile, goals and appearance.</p>{% if saved %}<div class="ok">✓ Settings saved</div>{% endif %}
+<form method="post" class="grid g2">
+ <div class="card"><h3>Profile</h3>
+  <label>Name</label><input name="name" value="{{ S.name }}"><label>Age</label><input name="age" type="number" value="{{ S.age }}">
+  <label>Sex</label><select name="sex">{% for o in ['male','female'] %}<option {{ 'selected' if S.sex==o }}>{{ o }}</option>{% endfor %}</select>
+  <label>Height (cm)</label><input name="height" type="number" step="any" value="{{ S.height }}"><label>Weight (kg)</label><input name="weight" type="number" step="any" value="{{ S.weight }}"></div>
+ <div class="card"><h3>Diet & Goal</h3>
+  <label>Activity</label><select name="activity">{% for v,l in [('1.2','Sedentary'),('1.375','Light'),('1.55','Moderate'),('1.725','Very active')] %}<option value="{{ v }}" {{ 'selected' if S.activity==v }}>{{ l }}</option>{% endfor %}</select>
+  <label>Goal</label><select name="goal">{% for v,l in [('lose','Lose weight'),('maintain','Maintain'),('gain','Gain muscle')] %}<option value="{{ v }}" {{ 'selected' if S.goal==v }}>{{ l }}</option>{% endfor %}</select>
+  <label>Diet</label><select name="diet">{% for v,l in [('nonveg','Non-vegetarian'),('veg','Vegetarian'),('vegan','Vegan')] %}<option value="{{ v }}" {{ 'selected' if S.diet==v }}>{{ l }}</option>{% endfor %}</select>
+  <label>Allergies (nuts, dairy, eggs, gluten, soy, fish)</label><input name="allergies" value="{{ S.allergies }}">
+  <label>Water goal (glasses)</label><input name="water_goal" type="number" value="{{ S.water_goal }}">
+  <p style="margin-top:14px;color:var(--mu)">Target: <b style="color:var(--tx)">{{ t.kcal }} kcal</b> · P {{ t.p }}g · C {{ t.c }}g · F {{ t.f }}g</p></div>
+ <div class="card"><h3>Appearance</h3><label>Theme</label><select name="theme">{% for o in ['dark','light'] %}<option {{ 'selected' if S.theme==o }}>{{ o }}</option>{% endfor %}</select>
+  <label>Accent colour</label><input name="accent" type="color" value="{{ S.accent }}" style="height:46px;padding:4px"></div>
+ <div class="card"><h3>AI (optional)</h3><label>Anthropic API key</label><input name="api_key" type="password" value="{{ S.api_key }}" placeholder="sk-ant-…" autocomplete="off">
+  <p class="sub" style="margin-top:10px;font-size:.82rem">Stored locally in SQLite only.</p></div>
+ <div><button class="btn">Save settings</button></div></form>
+<p class="sub" style="margin-top:24px;font-size:.8rem">General guidance only, not medical advice.</p>
+{% endblock %}

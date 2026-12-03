@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: nutrimate
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      # Attach a Render PostgreSQL database and set DATABASE_URL for persistent storage
+      - key: DATABASE_URL
+        sync: false
